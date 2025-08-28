@@ -38,7 +38,6 @@ Preferred communication style: Simple, everyday language.
 ### CDN Resources
 - **Google Fonts**: Inter font family (weights 300-700) for typography
 - **Font Awesome 6.0.0**: Icon library for navigation and UI elements
-- **http-server**: Development server for local hosting (Node.js dependency)
 
 ### Development Tools
 - **Package Management**: npm with basic package.json configuration
