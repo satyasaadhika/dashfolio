@@ -23,32 +23,6 @@ class PortfolioApp {
     }
     
     setupEventListeners() {
-            // ===== Navigation Toggle =====
-        const navToggle = document.getElementById('navToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        if (navToggle) {
-        navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active'); // menu show/hide
-        });
-        }
-
-        // ===== Smooth Scroll for Nav Links =====
-        document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', e => {
-            e.preventDefault(); // default jump ko roka
-            const sectionId = link.getAttribute('href'); 
-            const section = document.querySelector(sectionId);
-
-            if (section) {
-            section.scrollIntoView({ behavior: 'smooth' }); // smooth scroll
-            }
-
-            // Mobile menu close after clicking link
-            navMenu.classList.remove('active');
-        });
-        });
-
         // ===== Smooth Scroll for Buttons with data-target =====
         document.querySelectorAll(".btn").forEach(button => {
         button.addEventListener("click", () => {
@@ -57,7 +31,6 @@ class PortfolioApp {
             if (targetSection) {
             targetSection.scrollIntoView({ behavior: "smooth" });
             }
-            // agar button se menu open hai to usse bhi band kar do
             navMenu.classList.remove('active');
         });
         });
@@ -70,28 +43,6 @@ class PortfolioApp {
                 const target = button.getAttribute('data-target');
                 this.navigateToSection(target);
             });
-        });
-        
-        // Close navigation when clicking outside
-        document.addEventListener('click', (e) => {
-            const nav = document.getElementById('dashboardNav');
-            const toggle = document.getElementById('navToggle');
-            
-            if (this.isNavOpen && nav && !nav.contains(e.target) && !toggle.contains(e.target)) {
-                this.closeNavigation();
-            }
-        });
-        
-        // Handle window resize
-        window.addEventListener('resize', () => {
-            this.handleResize();
-        });
-        
-        // Handle escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && this.isNavOpen) {
-                this.closeNavigation();
-            }
         });
     }
     
@@ -125,64 +76,7 @@ class PortfolioApp {
             observer.observe(section);
         });
     }
-    
-    toggleNavigation() {
-        const nav = document.getElementById('dashboardNav');
-        const toggle = document.getElementById('navToggle');
-        
-        this.isNavOpen = !this.isNavOpen;
-        
-        if (this.isNavOpen) {
-            nav.classList.add('open');
-            toggle.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        } else {
-            nav.classList.remove('open');
-            toggle.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    }
-    
-    closeNavigation() {
-        const nav = document.getElementById('dashboardNav');
-        const toggle = document.getElementById('navToggle');
-        
-        this.isNavOpen = false;
-        nav.classList.remove('open');
-        toggle.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-    
-    navigateToSection(sectionId) {
-        if (!sectionId) return;
-        
-        this.showSection(sectionId);
-        this.updateActiveNavLink(sectionId);
-        this.currentSection = sectionId;
-        
-        // Update URL hash without triggering scroll
-        history.pushState(null, null, `#${sectionId}`);
-    }
-    
-    showSection(sectionId) {
-        // Hide all sections
-        const sections = document.querySelectorAll('.section');
-        sections.forEach(section => {
-            section.classList.remove('active');
-        });
-        
-        // Show target section
-        const targetSection = document.getElementById(sectionId);
-        if (targetSection) {
-            targetSection.classList.add('active');
-            
-            // Trigger entrance animation
-            targetSection.style.animation = 'none';
-            targetSection.offsetHeight; // Trigger reflow
-            targetSection.style.animation = 'fadeInUp 0.6s ease';
-        }
-    }
-    
+
     updateActiveNavLink(sectionId) {
         // Remove active class from all nav links
         const navLinks = document.querySelectorAll('.nav-link');
@@ -207,22 +101,6 @@ class PortfolioApp {
                 bar.style.width = `${progress}%`;
             }, index * 100);
         });
-    }
-    
-    setupSmoothScrolling() {
-        // Handle hash changes
-        window.addEventListener('hashchange', () => {
-            const hash = window.location.hash.substring(1);
-            if (hash && document.getElementById(hash)) {
-                this.navigateToSection(hash);
-            }
-        });
-        
-        // Handle initial hash
-        const initialHash = window.location.hash.substring(1);
-        if (initialHash && document.getElementById(initialHash)) {
-            this.navigateToSection(initialHash);
-        }
     }
     
     setupFormHandling() {
@@ -403,29 +281,6 @@ class PortfolioApp {
         });
     }
     
-    // Method to handle keyboard navigation
-    handleKeyboardNavigation(e) {
-        const sections = ['home', 'about', 'skills', 'projects', 'contact'];
-        const currentIndex = sections.indexOf(this.currentSection);
-        
-        switch(e.key) {
-            case 'ArrowUp':
-            case 'ArrowLeft':
-                e.preventDefault();
-                if (currentIndex > 0) {
-                    this.navigateToSection(sections[currentIndex - 1]);
-                }
-                break;
-                
-            case 'ArrowDown':
-            case 'ArrowRight':
-                e.preventDefault();
-                if (currentIndex < sections.length - 1) {
-                    this.navigateToSection(sections[currentIndex + 1]);
-                }
-                break;
-        }
-    }
 }
 
 // Initialize the application when DOM is loaded
@@ -459,26 +314,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Add some utility functions to window object for debugging
-window.portfolioUtils = {
-    goToSection: (sectionId) => {
-        if (window.portfolioApp) {
-            window.portfolioApp.navigateToSection(sectionId);
-        }
-    },
-    
-    toggleNav: () => {
-        if (window.portfolioApp) {
-            window.portfolioApp.toggleNavigation();
-        }
-    },
-    
-    getCurrentSection: () => {
-        return window.portfolioApp ? window.portfolioApp.currentSection : null;
-    }
-};
-
-// Export for module systems (if needed)
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = PortfolioApp;
-}
