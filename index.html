@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <title>Priyanshu Portfolio Dashboard</title>
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/responsive.css">
@@ -10,6 +11,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
     <!-- Dashboard Navigation -->
     <nav class="dashboard-nav" id="dashboardNav">
         <div class="nav-header">
@@ -17,11 +23,6 @@
                 <i class="fas fa-code"></i>
                 <span>Portfolio</span>
             </div>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
         </div>
         
         <div class="nav-menu" id="navMenu">
@@ -359,7 +360,7 @@
                         </div>
                     </div>
 
-                    <!-- <div class="project-card">
+                    <div class="project-card">
                         <div class="project-image">
                             <i class="fas fa-blog project-icon"></i>
                         </div>
@@ -375,7 +376,7 @@
                                 <span class="tech-tag">Responsive Design</span>
                             </div>
                             <div class="project-links">
-                                <a href="#" class="project-link" aria-label="View live demo">
+                                <a href="https://dashfolio-nu.vercel.app/" class="project-link" aria-label="View live demo">
                                     <i class="fas fa-external-link-alt"></i>
                                 </a>
                                 <a href="https://github.com/satyasaadhika/dashfolio.git" class="project-link" aria-label="View source code">
@@ -383,7 +384,7 @@
                                 </a>
                             </div>
                         </div>
-                    </div> -->
+                    </div> 
                 </div>
             </div>
         </section>
@@ -468,7 +469,14 @@
             </div>
         </section>
     </main>
+<script>
+    const navToggle = document.getElementById('navToggle');
+    const dashboardNav = document.getElementById('dashboardNav');
 
+    navToggle.addEventListener('click', () => {
+      dashboardNav.classList.toggle('active');
+    });
+</script>
     <!-- Scripts -->
     <script src="scripts/main.js"></script>
 </body>
